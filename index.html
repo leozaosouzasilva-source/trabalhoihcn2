@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscrição · HackaRun 2026 (protótipo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:ital,wght@0,400;0,600;0,700;1,800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="logo" href="#" id="logo" aria-label="HackaRun, voltar ao início">HACKA<span>RUN</span></a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#">Sobre</a><a href="#">Programação</a><a href="#">Avaliadores</a><a href="#">Final</a><a href="#">Resultados</a><a href="#">Patrocinadores</a><a href="#">FAQ</a>
+    </nav>
+  </header>
+
+  <div class="subtopo">
+    <button class="voltar" id="btn-voltar" type="button"><span class="seta" aria-hidden="true">←</span> <span id="voltar-texto">Voltar ao evento</span></button>
+    <button class="link" id="btn-minhas" type="button">Minhas inscrições</button>
+  </div>
+
+  <main>
+    <!-- 1. Lista -->
+    <section class="tela" id="tela-lista" aria-labelledby="t-lista">
+      <p class="rotulo"><b>IN</b> Escolha como participar</p>
+      <h1 class="titulo" id="t-lista" tabindex="-1">Como você quer <em>participar?</em></h1>
+      <div class="cards">
+        <article class="card destaque">
+          <p class="mono">// Competidor</p>
+          <h2>Inscrição para competir</h2>
+          <p class="muted">Participe da competição. As equipes são formadas por sorteio no credenciamento.</p>
+          <button class="btn" type="button" data-tipo="competir"><span>Ver detalhes</span></button>
+        </article>
+        <article class="card">
+          <p class="mono">// Público</p>
+          <h2>Inscrição para assistir</h2>
+          <p class="muted">Acompanhe o evento como público. Sem equipe e sem desafio.</p>
+          <button class="btn" type="button" data-tipo="assistir"><span>Ver detalhes</span></button>
+        </article>
+      </div>
+      <p class="mono muted nota">Protótipo com dados fictícios.</p>
+    </section>
+
+    <!-- 2. Detalhes -->
+    <section class="tela" id="tela-detalhes" aria-labelledby="t-detalhes" hidden>
+      <p class="rotulo"><b id="det-sigla">CP</b> <span id="det-rotulo">Competidor</span></p>
+      <h1 class="titulo" id="t-detalhes" tabindex="-1"></h1>
+      <p class="muted" id="det-sub"></p>
+      <dl class="info" id="det-info"></dl>
+      <aside class="aviso">
+        <strong>Só quer <span id="det-outro-verbo">acompanhar o evento</span>?</strong>
+        <span class="muted">Veja <button class="link" type="button" id="det-outro">“Inscrição para assistir”</button>.</span>
+      </aside>
+      <button class="btn grande" type="button" id="btn-inscrever"><span>Inscrever-se</span></button>
+    </section>
+
+    <!-- 3. Formulário -->
+    <section class="tela" id="tela-form" aria-labelledby="t-form" hidden>
+      <p class="rotulo"><b>IN</b> Inscrição</p>
+      <h1 class="titulo" id="t-form" tabindex="-1">Seus <em>dados</em></h1>
+      <p class="chip" id="form-resumo"></p>
+
+      <div class="erro-resumo" id="erro-resumo" role="alert" hidden></div>
+
+      <form id="form" novalidate>
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" aria-describedby="erro-nome">
+          <p class="erro" id="erro-nome" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="email">E-mail institucional</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="erro-email">
+          <p class="erro" id="erro-email" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="turma">Turma</label>
+          <select id="turma" name="turma" aria-describedby="erro-turma">
+            <option value="">Selecione</option>
+            <option>ADS 1º período</option>
+            <option>ADS 2º período</option>
+            <option>ADS 3º período</option>
+            <option>ADS 4º período</option>
+            <option>Outra turma</option>
+          </select>
+          <p class="erro" id="erro-turma" hidden></p>
+        </div>
+        <button class="btn grande" type="submit" id="btn-enviar"><span>Confirmar inscrição</span></button>
+      </form>
+    </section>
+
+    <!-- 4. Confirmação -->
+    <section class="tela" id="tela-confirmacao" aria-labelledby="t-conf" hidden>
+      <div class="ok" aria-hidden="true">✓</div>
+      <p class="rotulo centro mono">// Tudo certo</p>
+      <h1 class="titulo centro" id="t-conf" tabindex="-1">Inscrição <em>confirmada</em></h1>
+      <dl class="info painel" id="conf-info"></dl>
+      <p class="muted">Enviamos o comprovante para o seu e-mail (simulação).</p>
+      <div class="acoes">
+        <button class="btn grande" type="button" id="conf-minhas"><span>Ver minhas inscrições</span></button>
+        <button class="btn grande sec" type="button" id="conf-evento"><span>Voltar ao evento</span></button>
+      </div>
+    </section>
+
+    <!-- 5. Minhas inscrições -->
+    <section class="tela" id="tela-minhas" aria-labelledby="t-minhas" hidden>
+      <p class="rotulo"><b>MI</b> Suas inscrições</p>
+      <h1 class="titulo" id="t-minhas" tabindex="-1">Minhas <em>inscrições</em></h1>
+      <ul class="lista" id="lista-minhas"></ul>
+      <p class="muted" id="vazio" hidden>Você ainda não tem inscrições neste protótipo.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Desvende.Programe.Conquiste.</strong></p>
+    <p class="mono muted">11–14 NOV · Palmas – TO · Protótipo acadêmico, dados fictícios</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

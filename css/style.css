@@ -1,0 +1,111 @@
+:root{
+  --ciano:#19c8ff; --azul:#2f6bff; --roxo:#8b2bff;
+  --texto:#f4f7ff; --mudo:#9fb0d8; --linha:#1e2d66; --painel:rgba(6,11,36,.85);
+  --erro:#ff5c7a; --erro-fundo:#2a0b1c;
+  --titulo:"Orbitron","Arial Black",sans-serif;
+  --corpo:"Montserrat",Arial,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{min-height:100%}
+body{
+  margin:0; color:var(--texto); font-family:var(--corpo); line-height:1.5; min-height:100vh;
+  background:
+    radial-gradient(70% 60% at 85% 100%, rgba(122,34,200,.45), transparent 70%),
+    radial-gradient(55% 50% at 5% 95%, rgba(15,165,154,.3), transparent 70%),
+    linear-gradient(180deg,#0c2377 0%,#071040 35%,#04061a 70%,#05040f 100%);
+  background-attachment:fixed;
+}
+.topo,.subtopo,main,.rodape{width:min(100% - 32px, 1100px); margin-inline:auto}
+
+/* topo */
+.topo{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0}
+.logo{font-weight:800; font-style:italic; font-size:22px; color:var(--texto); text-decoration:none}
+.logo span{color:var(--azul)}
+.menu{display:none; gap:22px}
+.menu a{color:var(--mudo); text-decoration:none; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase}
+.menu a:hover{color:var(--texto)}
+.subtopo{display:flex; justify-content:space-between; align-items:center; padding:10px 0 14px; border-bottom:1px solid var(--linha)}
+.voltar{display:flex; align-items:center; gap:10px; background:none; border:0; color:var(--ciano); font:700 10px var(--mono); letter-spacing:.16em; text-transform:uppercase; cursor:pointer}
+.seta{display:inline-grid; place-items:center; width:28px; height:28px; border:1px solid var(--ciano); border-radius:3px; background:#0a1b4d; font-size:14px}
+.link{background:none; border:0; padding:0; color:var(--texto); font:700 11px var(--corpo); letter-spacing:.14em; text-transform:uppercase; cursor:pointer}
+.aviso .link{text-transform:none; letter-spacing:0; font-size:inherit; font-weight:600; color:var(--ciano); text-decoration:underline}
+
+/* telas */
+main{padding:28px 0 36px}
+.tela{max-width:720px}
+.tela[hidden]{display:none}
+.rotulo{display:flex; align-items:center; gap:12px; margin:0 0 14px; color:var(--ciano); font:700 10px var(--mono); letter-spacing:.16em; text-transform:uppercase}
+.rotulo b{display:inline-block; padding:3px 9px; border:1px solid var(--ciano); background:#0a1b4d; transform:skewX(-14deg); font-size:9px}
+.rotulo::after{content:""; width:36px; height:1px; background:var(--ciano); opacity:.5; order:1}
+.rotulo b{order:0}
+.titulo{margin:0 0 18px; font:800 clamp(24px,6vw,44px)/1.2 var(--titulo); text-transform:uppercase; letter-spacing:.02em; outline:none}
+.titulo em{font-style:normal; background:linear-gradient(90deg,var(--ciano),var(--azul) 55%,var(--roxo)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.centro{text-align:center; justify-content:center}
+.muted{color:var(--mudo)}
+.mono{font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase}
+.nota{margin-top:22px}
+
+/* cards */
+.cards{display:grid; gap:16px}
+.card,.aviso,.painel{background:var(--painel); border:1px solid var(--linha); border-radius:4px; padding:18px}
+.card.destaque{border-color:transparent; background:linear-gradient(var(--painel),var(--painel)) padding-box, linear-gradient(90deg,var(--ciano),var(--roxo)) border-box}
+.card .mono{margin:0 0 6px; color:var(--ciano)}
+.card h2{margin:0 0 6px; font-size:17px}
+.card p.muted{margin:0 0 14px; font-size:14px}
+
+/* botões em paralelogramo */
+.btn{position:relative; display:inline-block; padding:2px; border:0; cursor:pointer; color:var(--texto);
+  background:linear-gradient(90deg,var(--ciano),var(--roxo)); clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.btn span{display:block; padding:11px 22px; background:#0a1440; font:700 11px var(--corpo); letter-spacing:.16em; text-transform:uppercase; clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.btn.grande{width:100%; margin-top:8px}
+.btn.grande span{padding:15px 22px; background:#0e2a7a; font-size:12px; text-align:center}
+.btn.sec span{background:#0a1440}
+.btn:hover span{background:#16379a}
+.btn:focus-visible{outline:none}
+.btn:focus-visible span{background:#2347b5; text-decoration:underline}
+.btn:disabled{opacity:.6; cursor:wait}
+
+/* detalhes */
+.info{display:grid; gap:14px; margin:20px 0}
+.info div{margin:0}
+.info dt{font:500 10px var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--mudo)}
+.info dd{margin:2px 0 0; font-weight:600}
+.painel.info{padding:18px}
+.aviso{display:grid; gap:2px; margin-bottom:18px; font-size:14px}
+
+/* formulário */
+.chip{display:inline-block; margin:0 0 20px; padding:6px 16px; border:1px solid #27378a; background:#0a1b4d; transform:skewX(-14deg); color:var(--ciano); font:700 10px var(--mono); letter-spacing:.14em; text-transform:uppercase}
+.campo{margin-bottom:18px}
+label{display:block; margin-bottom:6px; color:var(--ciano); font:700 10px var(--mono); letter-spacing:.16em; text-transform:uppercase}
+input,select{width:100%; padding:12px 14px; color:var(--texto); background:#070d2e; border:1px solid #27378a; border-radius:4px; font:500 15px var(--corpo)}
+select option{background:#070d2e}
+input:focus,select:focus{outline:2px solid var(--ciano); outline-offset:2px}
+.campo.invalido input,.campo.invalido select{border-color:var(--erro); border-width:2px}
+.campo.invalido label{color:var(--erro)}
+.erro{margin:6px 0 0; color:var(--erro); font-size:13px; font-weight:600}
+.erro-resumo{margin-bottom:20px; padding:14px 16px; background:var(--erro-fundo); border:1.5px solid var(--erro); border-radius:4px}
+.erro-resumo strong{display:block; color:var(--erro)}
+.erro-resumo span{color:var(--erro); font-size:14px}
+
+/* confirmação */
+.ok{width:72px; height:72px; margin:0 auto 14px; display:grid; place-items:center; border-radius:50%; border:3px solid var(--ciano); color:var(--ciano); font-size:34px}
+.acoes{display:grid; gap:4px; margin-top:12px}
+
+/* minhas inscrições */
+.lista{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+.lista li{padding:14px 18px; background:var(--painel); border:1px solid var(--linha); border-radius:4px}
+.lista strong{display:block}
+
+.rodape{padding:28px 0 40px; border-top:1px solid var(--linha); font-size:13px}
+.rodape p{margin:4px 0}
+
+@media (min-width:760px){
+  .menu{display:flex}
+  .cards{grid-template-columns:1fr 1fr}
+  .btn.grande{width:auto; min-width:280px}
+  .acoes{display:flex; gap:16px}
+  .acoes .btn.grande{width:auto}
+}
+@media (prefers-reduced-motion:no-preference){ .tela{animation:entra .25s ease-out} }
+@keyframes entra{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
